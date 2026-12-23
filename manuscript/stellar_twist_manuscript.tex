@@ -1,0 +1,738 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,tikz}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\VV}{\mathcal V}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+
+% Figure coordinates for k = 3/2 in Lane--Emden units (illustrative only)
+\def\plotActions{%
+(0.000000,0.000000) (0.015625,0.027159) (0.031250,0.054513) (0.046875,0.082065)
+(0.062500,0.109820) (0.078125,0.137782) (0.093750,0.165957) (0.109375,0.194348)
+(0.125000,0.222962) (0.140625,0.251803) (0.156250,0.280877) (0.171875,0.310189)
+(0.187500,0.339746) (0.203125,0.369554) (0.218750,0.399618) (0.234375,0.429947)
+(0.250000,0.460546) (0.265625,0.491423) (0.281250,0.522586) (0.296875,0.554043)
+(0.312500,0.585802) (0.328125,0.617872) (0.343750,0.650263) (0.359375,0.682983)
+(0.375000,0.716043) (0.390625,0.749455) (0.406250,0.783228) (0.421875,0.817376)
+(0.437500,0.851910) (0.453125,0.886845) (0.468750,0.922193) (0.484375,0.957970)
+(0.500000,0.994192) (0.515625,1.030876) (0.531250,1.068039) (0.546875,1.105700)
+(0.562500,1.143881) (0.578125,1.182601) (0.593750,1.221886) (0.609375,1.261760)
+(0.625000,1.302249) (0.640625,1.343382) (0.656250,1.385191) (0.671875,1.427710)
+(0.687500,1.470975) (0.703125,1.515027) (0.718750,1.559907) (0.734375,1.605665)
+(0.750000,1.652353) (0.765625,1.700027) (0.781250,1.748752) (0.796875,1.798598)
+(0.812500,1.849643) (0.828125,1.901976) (0.843750,1.955696) (0.859375,2.010914)
+(0.875000,2.067757) (0.890625,2.126373) (0.906250,2.186928) (0.921875,2.249617)
+(0.937500,2.314669) (0.953125,2.382354) (0.968750,2.452995) (0.984375,2.526979)
+(1.000000,2.604783)
+}
+\def\plotCircle{%
+(1.154701,0.000000) (1.142501,0.002026) (1.130261,0.004044) (1.117977,0.006054)
+(1.105651,0.008056) (1.093281,0.010049) (1.080866,0.012033) (1.068406,0.014007)
+(1.055900,0.015973) (1.043346,0.017928) (1.030745,0.019873) (1.018094,0.021808)
+(1.005394,0.023731) (0.992643,0.025644) (0.979841,0.027544) (0.966985,0.029432)
+(0.954076,0.031308) (0.941112,0.033170) (0.928091,0.035018) (0.915014,0.036853)
+(0.901878,0.038672) (0.888682,0.040476) (0.875425,0.042264) (0.862106,0.044035)
+(0.848722,0.045789) (0.835274,0.047524) (0.821758,0.049241) (0.808174,0.050937)
+(0.794520,0.052613) (0.780793,0.054267) (0.766993,0.055899) (0.753117,0.057506)
+(0.739164,0.059088) (0.725130,0.060644) (0.711015,0.062173) (0.696816,0.063672)
+(0.682530,0.065140) (0.668155,0.066577) (0.653688,0.067979) (0.639127,0.069344)
+(0.624469,0.070672) (0.609711,0.071959) (0.594849,0.073203) (0.579881,0.074401)
+(0.564802,0.075550) (0.549610,0.076647) (0.534301,0.077688) (0.518870,0.078669)
+(0.503314,0.079587) (0.487627,0.080435) (0.471807,0.081208) (0.455848,0.081901)
+(0.439745,0.082506) (0.423494,0.083015) (0.407090,0.083421) (0.390528,0.083712)
+(0.373804,0.083878) (0.356914,0.083905) (0.339855,0.083779) (0.322624,0.083481)
+(0.305221,0.082990) (0.287650,0.082283) (0.269916,0.081332) (0.252033,0.080101)
+(0.234023,0.078550)
+}
+\def\plotCutoff{%
+(0.212672,0.000000) (0.212683,0.001616) (0.212716,0.003233) (0.212771,0.004852)
+(0.212848,0.006474) (0.212947,0.008100) (0.213068,0.009731) (0.213211,0.011368)
+(0.213378,0.013013) (0.213567,0.014666) (0.213779,0.016328) (0.214014,0.018001)
+(0.214273,0.019685) (0.214556,0.021383) (0.214863,0.023095) (0.215195,0.024822)
+(0.215552,0.026566) (0.215935,0.028328) (0.216344,0.030110) (0.216780,0.031913)
+(0.217243,0.033739) (0.217735,0.035589) (0.218255,0.037466) (0.218806,0.039370)
+(0.219387,0.041305) (0.220000,0.043271) (0.220645,0.045272) (0.221325,0.047309)
+(0.222040,0.049385) (0.222791,0.051503) (0.223581,0.053665) (0.224410,0.055875)
+(0.225281,0.058136) (0.226195,0.060451) (0.227155,0.062824) (0.228163,0.065260)
+(0.229222,0.067763) (0.230334,0.070338) (0.231503,0.072990) (0.232731,0.075725)
+(0.234023,0.078550)
+}
+
+\title[Twist of the stellar frequency map]{Twist of the stellar frequency map for isotropic Lane--Emden equilibria}
+\author{Max Flanagan}
+\email{maxwell.flanagan@gmail.com}
+\date{December 2026}
+\subjclass[2020]{Primary 35Q83; Secondary 85A05, 37J35, 34C15}
+\keywords{Gravitational Vlasov--Poisson system, isotropic polytropes, Lane--Emden equilibria, orbital frequencies, twist condition, gravitational response}
+
+\hypersetup{
+ pdftitle={Twist of the stellar frequency map for isotropic Lane--Emden equilibria},
+ pdfauthor={Max Flanagan},
+ pdfsubject={Period, apsidal angle and the high-degree gravitational Vlasov--Poisson response}
+}
+
+\begin{document}
+
+\begin{abstract}
+For a compact isotropic polytrope without a central point mass, $1<k<7/2$, we prove that the radial period increases with energy at fixed angular momentum and that the apsidal angle advanced in a radial period increases with angular momentum at fixed energy. Consequently, the orbital frequency pair $(\Omega_r,\Omega_\phi)$ forms a global $C^{1,\sigma}$ diffeomorphism on the closed occupied action domain, with strictly negative Jacobian and strictly concave circular boundary. By contrast, for the derivative $T_L$ of the radial period with respect to squared angular momentum at fixed energy, we prove that $T_L(E,0)<0$ strictly along the entire radial edge (including the vacuum corner and the central limit) for every $1<k<7/2$, whereas $T_L>0$ near the outermost occupied circular orbit whenever $5/2\le k<7/2$, so both signs occur on open subsets of the occupied interior. We also classify the stationary points of linear combinations $p\Omega_r+q\Omega_\phi$ and prove finiteness on the vacuum cutoff edge. Finally, for the linearized isotropic gravitational response operator $M_l(\zeta)$ in spherical harmonic degree $l$, we prove a uniform trace-norm bound $O(\log^3(2+l)/(1+l))$ per axial order up to the real axis and an explicit H\"older modulus on the closed upper half-plane, yielding uniform invertibility of $1-M_l$ for all sufficiently large $l$. All proofs are purely analytic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+A bound particle in a spherical stellar potential oscillates in radius while its direction advances in the orbital plane. To use the resulting radial and azimuthal frequencies as integration variables in the linearized or nonlinear gravitational Vlasov--Poisson system, one must control both the Jacobian in the interior and the geometry of the limiting radial, circular, and vacuum boundary orbits. We prove that a single frequency chart suffices for the entire closed occupied set of every compact isotropic Lane--Emden star in the range $1<k<7/2$, without any central point mass.
+
+Consider the attractive Vlasov--Poisson system
+\[
+ \partial_t f+v\cdot\nabla_x f-\nabla_x U\cdot\nabla_v f=0,
+ \qquad \Delta_x U=4\pi\int_{\R^3} f\dd v,\qquad U(\infty)=0.
+\]
+Fix an isotropic polytropic equilibrium $f=G(E)=a_0(e_0-E)_+^k$ with $a_0>0$, $e_0<0$, $1<k<7/2$, specific energy $E=|v|^2/2+U(|x|)$, and angular momentum magnitude $j=|x\times v|$. There is no central point mass. Integrating in velocity gives the spatial density
+\[
+ \rho(r)=4\pi\sqrt2\,a_0\,\mathrm{B}(3/2,k+1)\,(e_0-U(r))_+^{k+3/2},
+\]
+with $\mathrm B$ the beta function. Set $n=k+3/2$, so $5/2<n<5$. In Lane--Emden units the enthalpy $y=e_0-U$ satisfies
+\begin{equation}\label{le}
+ y''+\frac{2}{r}y'=-y^n,\qquad y(0)=1,\quad y'(0)=0,
+ \qquad M(r)=-r^2 y'(r),\quad M'=r^2y^n
+\end{equation}
+up to its first zero $R\in(0,\infty)$. Scaling radius and enthalpy by positive constants achieves these two unit coefficients, and positive time-preserving rescalings do not affect any of the derivative signs established below.
+
+For specific energy $U(0)<E<e_0$ and angular momentum magnitude $0<j<j_c(E)$, let $T$ be the radial period and $\Delta$ the angle advanced in the orbital plane during one radial period. In the squared radius $s=r^2$, set
+\[
+ A(s)=2(E-U(\sqrt s)),\qquad F(s)=sA(s),\qquad
+ P(s)=F(s)-j^2,\qquad c=\arg\max F,\qquad j_c^2=F(c).
+\]
+The closed occupied domain $\mathcal A$ is the closure of this range of $(E,j)$, including the central point $(U(0),0)$. The identity $(ds/dt)^2=4P(s)$ in physical time and the angular speed $j/s$ yield, for the two squared turning radii $a<b$,
+\begin{equation}\label{periods}
+ T=\int_a^b\frac{\dd s}{\sqrt P},\qquad
+ \Delta=j\int_a^b\frac{\dd s}{s\sqrt P},\qquad
+ (\Omega_r,\Omega_\phi)=(2\pi/T,\Delta/T).
+\end{equation}
+We use the signed continuation from $j>0$, with $\Delta(E,0)=\pi$. Throughout, the angular momentum variable is $j$; we write $L=j^2$ explicitly whenever differentiating with respect to squared angular momentum.
+
+\begin{theorem}\label{main}
+On the closed occupied domain $\mathcal A$, with derivatives taken from the interior,
+\begin{equation}\label{signs}
+ T_E>0,\qquad \Delta_j>0,\qquad
+ \det\frac{\partial(\Omega_r,\Omega_\phi)}{\partial(E,j)}
+   =-\frac{2\pi}{T^3}\big(T_E\Delta_j+T_j^2\big)<0 .
+\end{equation}
+For each fixed star the three strict signs have positive margins in absolute value. The frequency map $\Psi=(\Omega_r,\Omega_\phi)$ is a global $C^{1,\sigma}$ diffeomorphism onto its image (illustrated in Figure~\ref{fig:map}), with $\sigma=\min(1,n-2)$ and bounded inverse derivative. The image of the circular boundary is a graph $\Omega_\phi=f_c(\Omega_r)$ satisfying $f_c'>0$ and $f_c''<0$, including the one-sided endpoint limits.
+\end{theorem}
+
+\begin{theorem}\label{reverse}
+Let $T_L$ denote the derivative of the radial period with respect to $L=j^2$ at fixed energy.
+\begin{enumerate}
+\item[(a)] For every $1<k<7/2$, one has $T_L(E,0)<0$ strictly along the entire radial edge $U(0)<E\le e_0$, including the vacuum corner $(e_0,0)$, as well as at the central circular limit $(U(0),0)$.
+\item[(b)] For every $5/2\le k<7/2$, $T_L$ is strictly positive near the outermost occupied circular orbit $(e_0,j_c(e_0))$. In particular, both signs of $T_L$ occur on open subsets of the occupied interior.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{clay}{HTML}{B64E29}
+\definecolor{sea}{HTML}{007D72}
+\definecolor{night}{HTML}{1C436D}
+\begin{tikzpicture}[font=\sffamily\footnotesize,axes/.style={black!50,thin},
+ circ/.style={sea,line width=1.25pt},cut/.style={clay,line width=1.25pt,densely dashed},
+ diam/.style={night,line width=1.25pt}]
+\begin{scope}[x=5.0cm,y=1.12cm]
+\draw[axes] (0,2.93) -- (0,0) -- (1.09,0);
+\foreach \t in {0,0.5,1}{
+ \draw[axes] (\t,0) -- ++(0,-.07) node[below,black] {$\t$};}
+\foreach \t in {1,2}{
+ \draw[axes] (0,\t) -- ++(-.015,0) node[left,black] {$\t$};}
+\node[above right] at (0,2.87) {$j$};
+\node[below] at (.5,-.49) {$E-U(0)$};
+\fill[sea!9] plot coordinates {\plotActions} -- (1,0) -- cycle;
+\draw[circ] plot coordinates {\plotActions};
+\draw[cut] (1,0) -- (1,2.604783);
+\draw[diam] (0,0) -- (1,0);
+\node[above left] at (.75,1.65) {circular};
+\node[rotate=90,above] at (.99,1.0) {cutoff};
+\node[above] at (.53,.03) {radial};
+\end{scope}
+\begin{scope}[xshift=6.55cm,x=4.7cm,y=31cm]
+\draw[axes] (0,.105) -- (0,0) -- (1.22,0);
+\foreach \t in {0,0.4,0.8,1.2}{
+ \draw[axes] (\t,0) -- ++(0,-.0025) node[below,black] {$\t$};}
+\foreach \t in {0.04,0.08}{
+ \draw[axes] (0,\t) -- ++(-.016,0) node[left,black] {$\t$};}
+\node[above right] at (0,.103) {$\Omega_\phi-\Omega_r/2$};
+\node[below] at (.6,-.0176) {$\Omega_r$};
+\fill[sea!9] plot coordinates {\plotCircle} -- (.212672,0) -- cycle;
+\fill[sea!9] plot coordinates {\plotCutoff} -- cycle;
+\draw[circ] plot coordinates {\plotCircle};
+\draw[cut] plot coordinates {\plotCutoff};
+\draw[diam] (.212672,0) -- (1.154701,0);
+\node[above right] at (.67,.07) {circular};
+\node[rotate=90,below] at (.24,.04) {cutoff};
+\node[above] at (.67,.001) {radial};
+\end{scope}
+\end{tikzpicture}
+\caption{The occupied action domain $\mathcal A$ and its frequency image for $k=3/2$ in Lane--Emden units. The vertical shear on the right places radial orbits on the horizontal axis while preserving both the Jacobian and the sign of the circular boundary curvature. The central point moves from the lower left to the lower right. The curves are numerical illustrations only.}
+\label{fig:map}
+\end{figure}
+
+The paired period hypotheses in \cite[(1.39)]{HRS} motivate separating the behavior of $T_E$ from that of $T_L$. The numerical experiments of \cite[Section 3.2]{Straub} observed a change in the behavior of $T_L$ as the polytropic index increases. Theorem~\ref{reverse} clarifies both regimes: negativity along the entire radial edge persists across the full range $1<k<7/2$, while sign reversal near the outer circle is guaranteed for $5/2\le k<7/2$. We do not locate the exact first index of sign change.
+
+The area enclosed by a trajectory in the radial phase plane is $2\pi$ times its radial action $I$. The nondegeneracy criterion used for phase-space mixing in external central potentials by Rioseco and Sarbach \cite[(19)]{RS} asks for a nonsingular Hessian of that area almost everywhere. On occupied polytropic orbits we obtain $\det D^2(2\pi I)=-T_E\Delta_j-T_j^2<0$ uniformly (Section~\ref{sec:global}), together with global injectivity and strict concavity of the circular boundary needed for the gravitational response estimate in Section~\ref{sec:response}.
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:barriers} proves differential barriers along the Lane--Emden trajectory. Section~\ref{sec:period} differentiates the radial period with both turning points moving to establish $T_E>0$. Section~\ref{sec:apsidal} compares the two inverse branches of the effective potential to prove $\Delta_j>0$; the comparison polynomial requires a sign only at a hypothetical crossing. Section~\ref{sec:global} completes Theorem~\ref{main}, proving global invertibility, boundary regularity, and strict circular concavity. Section~\ref{sec:reverse} proves Theorem~\ref{reverse}: part~(b) via the circular-orbit jet and part~(a) via a radial-edge curvature barrier and finite-part differentiation. Section~\ref{sec:vacuum} establishes Theorem~\ref{vacuum} (classification and finiteness of channel extrema on the vacuum cutoff edge). Section~\ref{sec:response} uses Theorem~\ref{main} directly—independently of Sections~\ref{sec:reverse} and~\ref{sec:vacuum}—to prove Theorem~\ref{high} on the trace-norm decay and real-axis H\"older continuity of the high-degree gravitational response. All constants and positive margins depend on the fixed star; no uniformity is asserted as $k\uparrow 7/2$.
+
+\section{Two bounds on the Lane--Emden trajectory}\label{sec:barriers}
+Write
+\[
+ g=\frac{M}{r},\qquad m=\frac{rM'}{M},\qquad t=-\frac{n r y'}{y},\qquad
+ z=\frac{1}{n},\qquad w=(1-z)t,\qquad \dot u=r\,\frac{du}{dr}.
+\]
+Here $t$ denotes the density slope. On $0<r<R$ we have $0<m<3$ by strict decrease of $y^n$, and \eqref{le} gives
+\begin{equation}\label{milne}
+ \dot m=m(3-m-t),\qquad \dot t=t(m-1+zt),
+ \qquad \dot g=(m-1)g.
+\end{equation}
+For any scalar $u(r)$ the dot denotes the logarithmic radial derivative $r\,du/dr$. Differentiating $r^3((y')^2/2+y^{n+1}/(n+1))+r^2yy'/2$ with respect to $r$ yields $(3/(n+1)-1/2)r^2 y^{n+1}>0$ for $n<5$. Dividing the resulting positive expression by $-r^2 y y'/2>0$ gives $zt+2m/(n+1)>1$, and hence $\dot t>0$ on $(0,R)$. For completeness, if $y$ remained positive on $(0,\infty)$, then $M(r)\ge r^3 y(r)^n/3$ would imply $-y'\ge r y^n/3$ and hence $y(r)\le C r^{-2/(n-1)}$ for $r\ge 1$. Integrating $M'$ would then give $M(r)\le C(1+\log r+r^{(n-3)/(n-1)})$, so both $r^3(y')^2=M^2/r$ and $r^3 y^{n+1}$ would tend to zero for $n<5$, contradicting strict increase of the displayed Pohozaev quantity (whose last term is negative). At the finite first zero $R$ we have $y'(R)=-M(R)/R^2<0$, so $t(r)\to\infty$ as $r\uparrow R$.
+
+\begin{lemma}\label{barrier}
+Along the entire open star $0<r<R$,
+\begin{equation}\label{lower}
+ t>\tfrac53(3-m),\qquad mt<5,\qquad
+ t m (m+6-w)+3(3-m)>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $d=3-m$ temporarily. The difference $X=t-5d/3$ satisfies
+\[
+ \dot X=(m-1-5m/3+z(t+5d/3))X+(5d/3)d(5z-1)/3 .
+\]
+Because $n<5$, the forcing term is strictly positive on $(0,R)$. The coefficient of $X$ tends to $-3$ as $r\downarrow 0$. Integrating from $\log r=-\infty$ with an integrating factor (where $X$ is bounded and the integrating factor vanishes exponentially) yields $X>0$ on $(0,R)$. In particular, $3-m-t<-\frac{2}{3}(3-m)<0$, so $m$ decreases strictly.
+
+Let $b_0=1/(n-1)\in(1/4,2/3)$ and $p=mw$. Then
+\[
+ \dot w=w(m-1+b_0w),\qquad \dot p=p(2-w).
+\]
+On $0<w\le2$ the upper barrier $m\le3-3w/4$ holds. Indeed, on equality we have $\dot{(m+3w/4)}=3w(1/4-b_0)(1-w/2)<0$ for $w<2$, while the central expansion $m=3-nr^2/5+O(r^4)$, $w=(n-1)r^2/3+O(r^4)$ starts strictly below the barrier. Consequently $p$ attains its maximum at $w=2$, where $p\le 3$, giving $mt=(1+b_0)p<5$.
+
+The last inequality in \eqref{lower} is immediate for $w\le 6$. For $w\ge 2$ we use
+\begin{equation}\label{pbound}
+ -\frac{d\log p}{dw}=\frac{w-2}{p-w+b_0w^2}
+   \ge \frac{w-2}{3-w+2w^2/3}\qquad (w\ge 2).
+\end{equation}
+On $[2,3]$ the last denominator is at most $6$, and on $[3,6]$ it is at most $2w^2/3$. Integrating gives
+\[
+ p(6)\le 3\cdot 2^{-3/2}e^{5/12}<\frac{13}{8}.
+\]
+To check the numerical inequality explicitly, bound $e^{5/12}$ by its degree-four Taylor sum plus a geometric tail of ratio $5/72$ after its first term. For $w\ge6$ the right-hand side of \eqref{pbound} is at least $3/(2(w+2))$ by cross-multiplication. Hence
+\[
+ p(w)\le \frac{13}{8}\left(\frac{8}{w+2}\right)^{3/2},\qquad
+ p(w)\left(w-6+\frac{9}{5w}\right)<\frac{27}{5}.
+\]
+For the second bound, replace $9/(5w)$ by $3/10$ and apply $\max_{x>0}(x-a)/x^{3/2}=2/(3\sqrt{3a})$ at $a=77/10$. Thus $(5/3)p(w)(w-6)+3p(w)/w<9$, which proves the third inequality in \eqref{lower} since $tm<(5/3)p$ and $m=p/w$.
+\end{proof}
+
+\section{The radial period increases in energy}\label{sec:period}
+In sections using $s=r^2$, a prime on a function of $s$ denotes $d/ds$. Put $B(s)=2sU(\sqrt s)$, so that $f=B'-2E=-F'=g-A$. In particular,
+\begin{equation}\label{jet}
+ A'=-\frac{g}{s},\qquad f'=\frac{(1+m)g}{2s},\qquad
+ f''=-\frac{g(mt-m+3)}{4s^2}.
+\end{equation}
+These formulas guarantee existence and uniqueness of the maximizer $c$ of $F$, since $F'(0)>0$ and $F'<0$ where $A$ vanishes. Differentiating once more using \eqref{milne} yields
+\begin{equation}\label{four}
+ (s B)^{(4)}=s f'''+4 f''
+ =-\frac{g}{8s^2}\big\{mt(m+6-w)+3(3-m)\big\}<0 .
+\end{equation}
+The strict sign extends to $s=0$ by the central series and to $s=R^2$ by $mt^2\to 0$. Because $n>5/2$, $B$ has four continuous derivatives through the stellar surface, and it is analytic in $s$ at the center.
+
+We use divided differences, interpreting repeated nodes by continuity. Factor $P=D_0 Q$, where $D_0=(s-a)(b-s)$ and $Q(s)=B[a,b,s]>0$. The identity
+\[
+ (sB)[a,b,s]=B[a,b]+sQ(s)
+\]
+and \eqref{four} give $(sQ)''<0$. Indeed, the second divided difference is the integral of the second derivative at the barycentric combination over the standard simplex of area $1/2$ (obtained by integrating the fundamental theorem of calculus twice), and differentiating twice in the last node inserts the square of its barycentric weight. Consequently,
+\begin{equation}\label{convex}
+ (s Q^{-3/2})''=-\tfrac32 Q^{-5/2}(sQ)''
+   +\tfrac{15}{4}sQ^{-7/2}(Q')^2>0.
+\end{equation}
+We claim that
+\begin{equation}\label{TE}
+ T_E=\frac{4}{(b-a)^2}\int_a^b
+   \sqrt{D_0}\,(s Q^{-3/2})''\dd s .
+\end{equation}
+For simple turning points, differentiate the distribution $P_+^{-1/2}$ with respect to $E$ to obtain $-s P_+^{-3/2}$, understood by analytic continuation in the exponent. To justify this step, insert smooth cutoffs around $[a,b]$ and use $P$ as a local coordinate near each simple zero; continue $u_+^\lambda$ past $\lambda=-1$ by subtracting the test value at $0$ on $0<u<1$ and integrating the constant explicitly, so the remainder converges for $\Re\lambda>-2$. Both the chain rule and the factorization $P_+^\lambda=Q^\lambda (D_0)_+^\lambda$ follow locally in the parameters by analytic continuation from $\Re\lambda>0$. Twice differentiating $(D_0)_+^{1/2}$ in the same distributional convention yields
+\[
+ ((D_0)_+^{1/2})''=-\tfrac14(b-a)^2(D_0)_+^{-3/2},
+\]
+which again follows by continuation from exponents greater than $2$. Integrating by parts proves \eqref{TE}, accounting automatically for the motion of both turning points. The right-hand side of \eqref{TE} is a positive weighted average with total weight $\pi/2$ even as $a$ and $b$ coalesce. Together with \eqref{convex}, this proves $T_E>0$ with a positive margin on $\mathcal A$ for each fixed star.
+
+\section{Comparison across the apsidal branches}\label{sec:apsidal}
+Fix $U(0)<E\le e_0$ and work on $0<s<s_E$, where $A(s_E)=0$. Write $F_c=F(c)$ and introduce
+\[
+ u=\operatorname{sgn}(s-c)\sqrt{2(F_c-F(s))},\qquad
+ s=X(u),\qquad Y(u)=A(X(u))X'(u).
+\]
+Throughout this section, derivatives of $X$ and $Y$ are with respect to $u$. The inverse $X$ is smooth across the nondegenerate minimum of $F_c-F$ and satisfies $X'=u/f>0$. Define
+\[
+ D=A f'-A'f,\qquad h=\frac{A}{g},\qquad x=\frac{1}{h},\qquad q=m+2x-1 .
+\]
+Since $E\le e_0$, we have $A\le 2y$ and hence $2x\ge zt$. Therefore $q\ge m+zt-1>0$ by the enthalpy inequality preceding Lemma~\ref{barrier}. In particular, $D=g^2 hq/(2s)>0$. Direct calculation gives
+\begin{equation}\label{Y}
+ Y'(u)=\frac{A}{f}-\frac{2(F_c-F)D}{f^3},\qquad
+ Y'(0)=\frac{A'(c)}{f'(c)}-\frac{A(c)f''(c)}{3 f'(c)^2}=-\kappa_c ,
+\end{equation}
+where
+\[
+ \kappa_c=\left.\frac{7m+3-mt}{3(m+1)^2}\right|_{s=c}.
+\]
+The value at $u=0$ follows by Taylor expansion of $X$. We have $0<\kappa_c<1$: at $s=c$ one has $h=1$, so $t\le 2n<10$; for $m\le 1$ this gives $mt<7m+3$, while for $m>1$ Lemma~\ref{barrier} gives $mt<5$. The upper bound follows from $3(m+1)^2-(7m+3-mt)=m(3m-1+t)>0$.
+
+\begin{lemma}[Comparison on both sides of the circle]\label{comp}
+One has $Y'(u)>Y'(0)$ for $u<0$, $Y'(u)<Y'(0)$ for $u>0$, and $Y''(0)<0$.
+\end{lemma}
+\begin{proof}
+Introduce the scalar comparison function
+\[
+ V_\kappa(s)=F(s)+\frac{f(s)^2(A(s)+\kappa f(s))}{2D(s)} .
+\]
+It satisfies
+\begin{align}
+ Y'(u)+\kappa &= \frac{2D}{f^3}(V_\kappa-F_c),\label{convert}\\
+ V_\kappa'&=\frac{f^2}{2D^2}(\kappa G-N),\qquad
+ G=3 f'D-fD',\qquad N=A D'-3A'D .\label{V}
+\end{align}
+It suffices to prove that $V_{\kappa_c}$ attains its strict maximum at $s=c$. The function $\kappa_c G-N$ vanishes at $c$ by \eqref{Y}, or directly from $G(c)=3f'(c)D(c)>0$ and $D'=A f''-A'' f$. We show that every zero of $\kappa_c G-N$ is a strict downward crossing, which forces uniqueness.
+
+\paragraph{Sign condition at a zero.}
+Where $G\ne0$, differentiating $N/G$ gives
+\begin{equation}\label{Kprime}
+ (N/G)'=\frac{D}{G^2}\mathcal P,\qquad
+ \mathcal P=9(A'f''-A''f')D+3D''D-5(D')^2 .
+\end{equation}
+We only need the sign of $\mathcal P$ at a zero of $\kappa_c G-N$. To locate such points, put
+\[
+ v_\kappa=\frac{q^2 g}{D^2}(\kappa G-N).
+\]
+This affine function of $\kappa$ takes the endpoint values
+\begin{equation}\label{v01}
+ v_0=m(t-3+m)+2m q-3q^2,\qquad
+ v_1=m x(3m+t+4x-5)>0 ,
+\end{equation}
+obtained by inserting \eqref{jet}; the strict positivity of $v_1$ follows from $t>5(3-m)/3$ in Lemma~\ref{barrier}. Because $0<\kappa_c<1$, at any zero of $\kappa_c G-N$ we necessarily have $v_0<0$ and $G>0$.
+
+\paragraph{Reduction to a quadratic.}
+Set $d=t-3+m>0$ in this paragraph. Expanding $\mathcal P$ gives
+\begin{align}
+ \frac{16s^4 x^2}{m g^4 q}\mathcal P
+  ={}& -5m d^2/q+(7m+9t-21)q \notag\\
+     &-2m^2-2mt+3m-3t^2z+3t^2-9t+9 .\label{expanded}
+\end{align}
+This identity is verified directly using $2s\,d/ds$ as the dot in \eqref{milne}, together with $\dot h=-2-(m-1)h$ and
+\[
+ D=\frac{g^2}{2s}(hm-h+2),\qquad
+ D'=-\frac{g^2}{4s^2}(hmt+hm-3h-2m+6),\qquad
+ A'f''-A'' f'=\frac{g^2}{4s^3}m d .
+\]
+Since $zt\le 2x=q-m+1$, the right-hand side of \eqref{expanded} is bounded below by
+\begin{equation}\label{lowerq}
+ L(q)=-5m d^2/q+(7m+6t-21)q-2m^2+mt+3m+3t^2-12t+9 .
+\end{equation}
+At fixed $m,t$, $L(q)$ increases strictly for $q>0$ because $6t>10(3-m)$. By \eqref{v01}, $v_0\le 0$ implies $q\ge q_0$, where $q_0$ is the positive root of $3q_0^2-2mq_0=md$.
+
+Set $\eta=q_0/m>2/3$, $\lambda=(3-m)/t\in(0,3/5)$, $R_0=\eta(3\eta-2)$, and $D_*=1-\lambda+\lambda R_0$. Then $m=3(1-\lambda)/D_*$ and $t=3R_0/D_*$. Substituting into \eqref{lowerq} gives
+\begin{equation}\label{finalpoly}
+ L(q_0)=\frac{9(1-\lambda)R_0}{D_*^2}
+  \left[(9-3\lambda)\eta^2-(15-10\lambda)\eta+7-7\lambda\right].
+\end{equation}
+The bracket is affine in $\lambda$. At $\lambda=0$ it has negative discriminant and positive leading coefficient; at $\lambda=3/5$ its roots are $7/12$ and $2/3$ with positive leading coefficient. Hence $L(q_0)>0$, proving $\mathcal P>0$ wherever $v_0\le 0$.
+
+\paragraph{Crossing and order of contact.}
+At any zero of $\kappa_c G-N$, \eqref{Kprime} gives $(\kappa_c G-N)'=-D\mathcal P/G<0$. A second zero would require an upward crossing, which is impossible. Consequently \eqref{V} shows that $V_{\kappa_c}$ increases strictly up to $c$ and decreases strictly thereafter. Moreover, the positive factor $f^2/(2D^2)$ has a quadratic zero at $c$, so $V_{\kappa_c}-F_c$ has a strictly negative quartic leading term there. Equation~\eqref{convert} together with $f'(c)>0$ yields all three assertions.
+\end{proof}
+
+\paragraph{The apsidal angle integral.}
+To deduce $\Delta_j>0$ from Lemma~\ref{comp}, set $\zeta=j^2/F_c$, $U_v=\sqrt{2F_c(1-v)}$, and $H(v)=Y(U_v)+Y(-U_v)$. Then
+\begin{equation}\label{abel}
+ \Delta=\frac{1}{\sqrt{2F_c}}\int_0^1
+   H\!\left(\frac{\zeta}{1-(1-\zeta)\tau}\right)
+   \frac{\dd\tau}{\sqrt{\tau(1-\tau)}} .
+\end{equation}
+Indeed, using $s^{-1}=A/F$, changing $s$ to $u$ on the two branches of \eqref{periods}, and setting $v=F/F_c$ yields the integral of $\sqrt\zeta\,H(v)/(v\sqrt{(1-v)(v-\zeta)})$ over $\zeta<v<1$ with the same prefactor. The fractional linear change of variables $v=\zeta/(1-(1-\zeta)\tau)$ absorbs $\sqrt\zeta/v$, since
+\[
+ \frac{\sqrt\zeta\,\dd v}{v\sqrt{(1-v)(v-\zeta)}}
+  =\frac{\dd\tau}{\sqrt{\tau(1-\tau)}} .
+\]
+By Lemma~\ref{comp},
+\[
+ H'(v)=-\frac{F_c}{U_v}\big(Y'(U_v)-Y'(-U_v)\big)>0,\qquad
+ H'(1)=-2F_c Y''(0)>0 .
+\]
+The argument of $H$ in \eqref{abel} has strictly positive $\zeta$-derivative for $0\le\tau<1$. Differentiating under the integral sign for $\zeta>0$ (including the one-sided derivative at $\zeta=1$) proves $\Delta_j>0$ for all $j>0$.
+
+\paragraph{The radial edge and boundary regularity.}
+In the turning-point factorization we have $j^2=abQ(0)$, so
+\begin{equation}\label{edge}
+ \Delta=\pi+j\int_a^b
+   \frac{Q(s)^{-1/2}-Q(0)^{-1/2}}{s}
+   \frac{\dd s}{\sqrt{(s-a)(b-s)}} ,
+\end{equation}
+using $\int_a^b\dd s/(s\sqrt{(s-a)(b-s)})=\pi/\sqrt{ab}$. Since $B'''=f''<0$ by \eqref{jet}, the simplex formula yields $Q'<0$, so the difference quotient in \eqref{edge} is strictly positive, including at $s=0$ by continuity. Because $f''(0)<0$ from the central series, these signs extend to the center, giving $\Delta_j(E,0)>0$ along the entire radial edge including the central limit.
+
+Substituting $s=a+(b-a)\sin^2(\theta/2)$ shows that $T$ and the integral in \eqref{edge} are continuously differentiable in the turning radii for separated nodes, up to $a=0$ and $b=R^2$ (one derivative of the quotient at $s=0$ uses only $B\in C^4$). By simplicity, the roots are differentiable functions of $(E,j^2)$ there, with the available one-sided regularity. At coalescence the integrals are symmetric analytic functions of the nodes. Equivalently, with $h^2=2(F_c-j^2)$, the roots $X(h)$ and $X(-h)$ depend analytically on $(E,h)$ locally; the integral after the $\theta$-substitution is invariant under exchanging the roots and replacing $\theta$ by $\pi-\theta$, so its convergent power series contains only even powers of $h$. The quotient in \eqref{edge} is analytic at $s=0$ by division of an analytic difference, and the same argument applies at the central double root by analytic extension in $s$ since $B''(0)>0$. Thus $T$ and $(\Delta-\pi)/j$ extend in $C^1$ as functions of $(E,j^2)$ across $\mathcal A$, justifying the radial derivative and providing uniform positive margins by compactness.
+
+\section{Global coordinates and circular curvature}\label{sec:global}
+\begin{proof}[Completion of Theorem~\ref{main}]
+The radial action is
+\[
+ I=\frac{1}{2\pi}\int_a^b\frac{\sqrt P}{s}\dd s,\qquad
+ 2\pi I_E=T,\qquad 2\pi I_j=-\Delta .
+\]
+Endpoint terms vanish for interior orbits and the first-derivative singularities are integrable. Equality of mixed partials gives $T_j=-\Delta_E$, extending by continuity to $\mathcal A$, which proves the determinant identity in \eqref{signs}.
+
+To sharpen the boundary regularity, note that near $R$ the simple zero of $y$ and \eqref{le} give $y^n\in C^{2,\sigma}$ and hence $y\in C^{4,\sigma}$ with $\sigma=\min(1,n-2)$ (differentiating $y^n$ twice produces $y^{n-2}$ times a smooth factor plus a $y^{n-1}$ term). Extend $B$ beyond $R^2$ by its fourth Taylor polynomial and analytically past $s=0$ (the central analytic series in $s$ follows by contraction of $y(r)=1-r^2\int_0^1(v-v^2)y(rv)^n\dd v$ on a small complex disk around $r=0$ using even iterates). By the simplex formula, $Q$ is jointly $C^{2,\sigma}$ in its three arguments, and the quotient in \eqref{edge} is an average of $\partial_s(Q^{-1/2})$ over $[0,s]$, hence $C^{1,\sigma}$. For separated turns the implicit function theorem and fixed-interval integrals preserve $C^{1,\sigma}$ regularity, including at the vacuum corner, while the analytic coalescence argument covers the circular boundary and center. Thus $\Psi$ admits local $C^{1,\sigma}$ extensions around every boundary point of $\mathcal A$.
+
+On a circular orbit parameterized by $r=\sqrt c$, the turn integrals with $Q=f'(c)/2$ at coincidence give
+\begin{align*}
+ E_c&=U+\frac{g}{2}, & j_c^2&=cg, & T_c&=\pi\sqrt{\frac{2}{f'(c)}},\\
+ \Delta_c&=\frac{2\pi}{\sqrt{1+m}}, & \Omega_\phi&=\sqrt{\frac{g}{c}}, & \Omega_r&=\sqrt{1+m}\,\Omega_\phi .
+\end{align*}
+Both $E_c$ and $\Delta_c$ increase strictly with $r$, since $\dot E_c=(1+m)g/2>0$ and $\dot m<0$. At fixed $E$, the range of $\Delta$ is $[\pi,\Delta_c(E)]$; hence each fixed value of $\Delta$ is attained over an interval of energies and determines a unique $j$ there. Along a curve of constant $\Delta$,
+\[
+ \left.\frac{dT}{dE}\right|_\Delta=T_E+\frac{T_j^2}{\Delta_j}>0 ,
+\]
+including along the radial edge by continuity. Because $(\Omega_r,\Omega_\phi)$ determines both $T$ and $\Delta$, $\Psi$ is globally injective on $\mathcal A$. Compactness and the inverse function theorem on the local $C^{1,\sigma}$ extensions yield the global $C^{1,\sigma}$ inverse with bounded derivative (failure of a global Lipschitz inverse bound would give distinct pairs whose images converge while input-to-output distance ratios diverge, contradicting injectivity and the local inverse bound at a limit point).
+
+Finally, set $a_*=3-m$ and $D_c=a_*+mt$. Direct logarithmic differentiation along the circular family yields
+\[
+ \frac{\dot\Omega_r}{\Omega_r}=-\frac{D_c}{2(m+1)},\qquad
+ S=f_c'=\frac{a_*\sqrt{1+m}}{D_c},\qquad
+ 2a_*(m+1)D_c\,\frac{\dot S}{S}=m C ,
+\]
+where
+\[
+ C=a_*^3+t(3m^3-7m^2+m-21)+t^2\big(m^2+3m+6+2z(m-3)(m+1)\big).
+\]
+Replacing $z\in(1/5,2/5)$ by $2/5$ strictly decreases $C$ because $(m-3)(m+1)<0$. Setting $d_*=t-5a_*/3>0$ (Lemma~\ref{barrier}) transforms this lower bound into
+\[
+ \tfrac49 a_*^3+\tfrac13 a_*(9m^2+8m+15)d_*+\tfrac15(9m^2+7m+18)d_*^2 > 0 .
+\]
+Thus $\dot S>0$, and hence $f_c''=\dot S/\dot\Omega_r<0$. Near the center, $a_*=nr^2/5+O(r^4)$ and $t=nr^2/3+O(r^4)$; the circular graph is analytic in $\Omega_r$ because $d\Omega_r/d(r^2)$ has a nonzero limit, and the first term of the lower bound divided by $a_*D_c^2$ has a strictly positive limit, so the limiting endpoint curvature is strictly negative. The slope starts at $1/3$ at the center and stays below $1$ since $1+5m/3>\sqrt{1+m}$. This completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\section{Radial-edge monotonicity and sign reversal of \texorpdfstring{$T_L$}{T\_L}}\label{sec:reverse}
+\begin{proof}[Proof of Theorem~\ref{reverse}]
+We first treat the circular endpoints and sign reversal for $5/2\le k<7/2$, and then establish strict negativity along the entire radial edge for all $1<k<7/2$.
+
+\paragraph{Circular endpoints and sign reversal (part~(b)).}
+Set $L=j^2$ and $b_*=\sqrt{2(F_c-L)}$. At fixed $E$, writing $T$ as a function of $(E,L)$ gives
+\[
+ T=\sqrt2\int_{-1}^1\frac{X'(b_* v)}{\sqrt{1-v^2}}\dd v,
+ \qquad
+ T_L(E,F_c)=-\frac{\pi}{\sqrt2}X'''(0).
+\]
+Reverting $u^2=2(F_c-F)$ to fourth order gives
+\[
+ X'''(0)=\left.\frac{5(f'')^2-3f'f'''}{12(f')^{7/2}}\right|_{s=c}.
+\]
+At the central limit, the Lane--Emden equation gives
+\[
+ y=1-\frac{s}{6}+\frac{n}{120}s^2-\frac{n(8n-5)}{15120}s^3+O(s^4),
+\]
+so the numerator $5(f'')^2-3f'f'''$ tends to $n(40-n)/1260>0$, yielding $T_L<0$ at the central circular limit $(U(0),0)$ for every $1<k<7/2$.
+
+At the vacuum energy $E=e_0$, the circular condition $h=1$ gives $t=2n$. Inserting this into \eqref{jet} and \eqref{four} yields
+\[
+ \frac{16c^4}{m g^2}\big(5(f'')^2-3f'f'''\big)
+ =6nm^2+(8n^2-14n+20)m-12n^2+60n-60 .
+\]
+For $k\ge 5/2$ we have $n\ge 4$, so $w=2(n-1)\ge 6$ at the outermost circular orbit. Sharpening \eqref{pbound} with $b_0=1/(n-1)\le 1/3$ and setting $D_1=3-w+w^2/3$ gives
+\[
+ -\frac{d\log p}{dw}\ge\frac{w-2}{D_1}=\frac{3D_1'-1}{2D_1},\qquad
+ \int_2^6\frac{\dd w}{D_1}\le\frac{3}{7}+\frac{1}{3}+\frac{3}{13}+\frac{3}{19}<\frac{6}{5},
+\]
+where the Riemann sum uses the four left endpoints because $D_1$ increases on $[2,6]$. Hence
+\[
+ p(6)\le 3\left(\frac{7}{27}\right)^{3/2}e^{3/5}<\frac{3}{4},
+\]
+using $e^{3/5}<11/6$ (checked by its degree-four Taylor sum plus a geometric tail of ratio at most $1/10$ after its first term). Consequently $m=p/w<1/8$. The quadratic in $m$ above increases in $m$ for $n\ge 4$. At $m=1/8$ it equals
+\[
+ \frac{6n}{64}+\frac{8n^2-14n+20}{8}-12n^2+60n-60
+ =-11n^2+\frac{1867}{32}n-\frac{115}{2},
+\]
+which decreases for $n\ge 4$ and equals $-1/8<0$ at $n=4$. Thus $X'''(0)<0$ and $T_L>0$ at the outermost occupied circular orbit whenever $5/2\le k<7/2$. By continuity, both signs of $T_L$ occur on open subsets of the occupied interior, proving part~(b).
+
+\paragraph{Negativity along the entire radial edge (part~(a)).}
+Let $x(r)=U(r)-U(0)=1-y(r)\in[0,1]$ on $[0,R]$ in Lane--Emden units, so $x'(r)=-y'(r)=M(r)/r^2>0$ on $(0,R]$. Consider the function
+\[
+ \phi(x)=\frac{\sqrt x}{r(x)},\qquad 0<x\le 1.
+\]
+Since $x(r)=s/6-ns^2/120+O(s^3)$ is analytic in $s=r^2$ near $0$ with $dx/ds|_{s=0}=1/6>0$, inversion shows that $\phi(x)=(x/s)^{1/2}$ extends analytically across $x=0$; since $x\in C^{4,\sigma}([0,R])$ with $x'(R)=M(R)/R^2>0$, $\phi$ belongs to $C^{4,\sigma}([0,1])$.
+
+We first show $\phi''(x)<0$ on $(0,1]$. Introduce the dimensionless ratio $\vartheta=M/(rx)$ and the barrier quantity $\Phi=\vartheta+\frac{1}{4}\vartheta^2-m$. Since $m<3$ on $(0,R)$, the mean density $M(r)/r^3$ decreases strictly, so
+\[
+ x(r)=\int_0^r\frac{M(\rho)}{\rho^3}\,\rho\dd\rho
+   >\frac{M(r)}{r^3}\int_0^r\rho\dd\rho=\frac{M(r)}{2r},
+\]
+giving $0<\vartheta<2$ on $(0,R]$, with central limit $\lim_{r\downarrow 0}\vartheta(r)=2$. With $\dot u=r\,du/dr$, we have $\dot x=\vartheta x$, $\dot\vartheta=\vartheta(m-1-\vartheta)$, and $\dot m=m(3-m-t)$. Using $\frac{d}{dx}=\frac{1}{\vartheta x}\frac{d}{d\log r}$, two differentiations yield
+\[
+ \phi'(x)=\frac{1}{r\sqrt x}\left(\frac{1}{2}-\frac{1}{\vartheta}\right),\qquad
+ x^{3/2}\phi''(x)=-\frac{\Phi}{r\vartheta^2}.
+\]
+By Lemma~\ref{barrier}, $t>\frac{5}{3}(3-m)$ on $(0,R)$, so $-\dot m=m(t+m-3)>\frac{2}{3}m(3-m)$. Consequently,
+\[
+ \dot\Phi=\dot\vartheta\left(1+\frac{\vartheta}{2}\right)-\dot m
+  >\vartheta\left(1+\frac{\vartheta}{2}\right)(m-1-\vartheta)+\frac{2}{3}m(3-m).
+\]
+Substituting $m=\vartheta+\frac{1}{4}\vartheta^2-\Phi$ on the right-hand side yields the exact identity
+\[
+ \dot\Phi+c(r)\Phi-\frac{\vartheta(2-\vartheta)^2(\vartheta+3)}{12}
+  =m\big(t-\tfrac{5}{3}(3-m)\big)>0,
+ \qquad
+ c(r)=2-\frac{\vartheta}{3}+\frac{\vartheta^2}{6}+\frac{2}{3}\Phi,
+\]
+where strict positivity on $(0,R)$ follows directly from Lemma~\ref{barrier} (note that at $n=5$ the right-hand side vanishes identically).
+As $r\downarrow 0$, we have $(\vartheta,m,\Phi)\to(2,3,0)$ and hence $c(r)\to 2>0$. Multiplying by the integrating factor $\exp(\int_{r_0}^r c(\rho)\,\rho^{-1}\dd\rho)$—which vanishes like $r^{2+o(1)}$ as $r\downarrow 0$—and integrating from $0$ proves $\Phi(r)>0$ on $(0,R)$. At $r=R$ we have $m(R)=0$ and $\vartheta(R)=M(R)/R>0$, so $\Phi(R)>0$ as well. Hence $\phi''(x)<0$ on $(0,1]$.
+
+To connect $\phi''$ to $T_L(E,0)$, set $e=E-U(0)\in(0,1]$ and, for $0<j<j_c(E)$, define
+\[
+ H(e,j)=\frac{\Delta(E,j)}{2j}
+  =\int_{r_-}^{r_+}\frac{\dd r}{r^2\sqrt{2(e-x(r))-j^2/r^2}},
+\]
+where $r_-=\sqrt a$ and $r_+=\sqrt b$ are the turning radii. From $T_j=-\Delta_E$ (Section~\ref{sec:global}) and $T_j=2j T_L$, we have $T_L(E,j^2)=-\partial_e H(e,j)$ for $j>0$. Locally uniformly for $e$ on compact subintervals of $(0,1]$,
+\begin{equation}\label{fp}
+ H(e,j)=\frac{\pi}{2j}+\alpha(e)+o(1),\qquad
+ \alpha(e)=\lim_{\delta\downarrow 0}\left\{\int_\delta^{r(e)}
+  \frac{\dd r}{r^2\sqrt{2(e-x(r))}}-\frac{1}{\delta\sqrt{2e}}\right\}.
+\end{equation}
+Indeed, on a small interval $[0,r_0]$ near $r=0$, change variables to $u=r\sqrt{2(e-x(r))}$, so the integrand becomes $(u\,(dr/du)/r)\,\dd u/(u\sqrt{u^2-j^2})=(1+O(u^2))\,\dd u/(u\sqrt{u^2-j^2})$, with $u\,(dr/du)/r$ independent of $j$. The leading term integrates over $[j,u_0]$ to $\arccos(j/u_0)/j=\pi/(2j)-1/u_0+O(j)$, while the $O(u^2)$ remainder converges uniformly to its $j=0$ limit since its integral over $(0,\eta)$ is $O(\eta)$. Because $x(\delta)=O(\delta^2)$, the subtraction $1/(\delta\sqrt{2e})$ in \eqref{fp} agrees with $1/u(\delta)$ up to $O(\delta)$, and the remaining integral over $[r_0,r_+]$ converges uniformly by the simple-turn substitution at $r_+$.
+
+Since $T_L(E,L)$ extends continuously to $L=0$ (final paragraph of Section~\ref{sec:apsidal}), integrating $T_L(U(0)+e,j^2)=-\partial_e H(e,j)$ between any $0<e_1<e_2\le 1$ and letting $j\downarrow 0$ cancels $\pi/(2j)$ and gives $\int_{e_1}^{e_2}T_L(U(0)+e,0)\dd e=-(\alpha(e_2)-\alpha(e_1))$.
+
+Now change variables from $r$ to $x$ in \eqref{fp} using $1/r=\phi(x)/\sqrt x$. Because $\int_{x_\delta}^e x^{-3/2}(e-x)^{-1/2}\dd x=2\sqrt{(e-x_\delta)/x_\delta}/e$, the contribution of $\phi(0)$ cancels the subtraction $1/(\delta\sqrt{2e})$ in the limit $\delta\downarrow 0$, leaving
+\[
+ \alpha(e)=\frac{1}{\sqrt 2}\int_0^e
+  \left(-\phi'(x)+\frac{\phi(x)-\phi(0)}{2x}\right)
+  \frac{\dd x}{\sqrt{x(e-x)}} .
+\]
+Scaling $x=eu$, differentiating under the integral sign using $\phi\in C^2([0,1])$, and substituting $x\phi'(x)-\phi(x)+\phi(0)=\int_0^x \xi\phi''(\xi)\dd\xi$ yields (after interchanging integrals by Fubini's theorem and applying the same elementary integral once more)
+\begin{equation}\label{curv}
+ \alpha'(e)=-\frac{1}{\sqrt 2\,e^2}\int_0^e
+  \frac{x^{3/2}\phi''(x)}{\sqrt{e-x}}\dd x > 0
+ \qquad (0<e\le 1).
+\end{equation}
+Thus $\alpha\in C^1((0,1])$ and $T_L(U(0)+e,0)=-\alpha'(e)<0$ for every $0<e\le 1$, including the vacuum corner $e=1$ ($E=e_0$). As $e\downarrow 0$, \eqref{curv} reproduces the central circular limit $T_L(U(0),0)=\frac{\sqrt 3\,\pi}{8960}n(n-40)<0$ obtained in part~(b). Together with the central limit established above, this proves part~(a).
+\end{proof}
+
+\section{Finiteness at the vacuum boundary}\label{sec:vacuum}
+\begin{theorem}\label{vacuum}
+Fix any $(p,q)\in\R^2\setminus\{(0,0)\}$. The frequency combination $\omega=p\Omega_r+q\Omega_\phi$ has no interior critical point in $\mathcal A$. Its restriction to the open radial edge has nonzero derivative unless it vanishes identically there. On the open circular edge it has at most one stationary point, which is necessarily nondegenerate; if present, it is the unique global extremum of its type on the entire occupied set $\mathcal A$, a maximum for $q>0$ and a minimum for $q<0$. On the open vacuum edge $E=e_0$ it has only finitely many stationary points, each of finite order.
+\end{theorem}
+\begin{proof}
+Absence of interior critical points follows from invertibility (Theorem~\ref{main}). On the radial edge $\omega=(p+q/2)\Omega_r$ and $T_E>0$. On the circular edge stationarity requires $q\ne 0$ and $f_c'=-p/q$. By Section~\ref{sec:global}, $f_c'$ increases strictly with radius from $1/3$ to a value strictly below $1$, and $f_c''<0$. Moreover, at a stationary point, $\omega=q(\Omega_\phi-f_c'\Omega_r)$ has the sign of $q$, because $t>3-m$ gives $f_c'<1/\sqrt{1+m}$ by the slope formula. Dividing by $q$ and writing $S_*=-p/q$, the function $\Omega_\phi-S_*\Omega_r$ has a unique maximum on the circular graph by strict concavity, and this maximum is positive. At any fixed $\Delta$ where this function is positive, it equals $(\Delta-2\pi S_*)/T$, hence is largest at the least possible energy by Section~\ref{sec:global}—that is, on the circular boundary (including the center as a limiting circle). Therefore the maximum is global and unique.
+
+At such an open circular contact $(E_*,j_c(E_*))$, write $x_*=\omega(E_*,j_c(E_*))$, $d=j_c(E)-j$, and $u=E-E_*$. The inward derivative of $\omega/q$ is strictly negative: it is nonpositive by maximality and cannot vanish by Theorem~\ref{main} together with vanishing of the tangential derivative. The tangential derivative has a simple zero, so integration in $d$ and Taylor expansion at $d=0$ yield locally
+\begin{equation}\label{definite}
+ |x_*-\omega|\asymp d+u^2 .
+\end{equation}
+
+On the vacuum edge $E=e_0$, the functions $T(e_0,j^2)$ and $\Delta(e_0,j)$ are real-analytic in $j\in(0,j_c(e_0)]$. Indeed, $y(r)>0$ on $(0,R)$, so the Lane--Emden equation \eqref{le} makes $B(s)$ and $F(s)=2sy(\sqrt s)$ real-analytic on $(0,R^2)$. For $0<L<F_c(e_0)$ the turning radii satisfy $0<a(L)<c(e_0)<b(L)<R^2$ and are simple zeros of $F(s)-L$, so $T(e_0,L)$ and $\Delta(e_0,\sqrt L)$ are real-analytic in $L\in(0,F_c(e_0))$ by the fixed-interval representations of Section~\ref{sec:apsidal}. At the circular endpoint $L=F_c(e_0)$, the maximizer $c(e_0)$ lies strictly inside $(0,R^2)$ with $F''(c(e_0))<0$, so the even-power coalescence argument of Section~\ref{sec:apsidal} extends both functions real-analytically through $L=F_c(e_0)$.
+
+If $q\ne 0$, then $\omega_j(e_0,0)=q\Delta_j(e_0,0)/T(e_0,0)\ne 0$ because $T_j(e_0,0)=0$ and $\Delta_j(e_0,0)>0$ (Theorem~\ref{main}). Continuity of $\omega_j(e_0,\cdot)$ at $j=0$ follows from the $C^1(E,j^2)$ extension of $T$ and $(\Delta-\pi)/j$ in the final paragraph of Section~\ref{sec:apsidal}, so there exists $\delta>0$ such that $\omega_j(e_0,j)\ne 0$ for all $j\in[0,\delta]$. Because $\omega_j(e_0,\cdot)$ extends real-analytically to an open interval containing $(0,j_c(e_0)]$ and does not vanish on $(0,\delta]$, the identity theorem implies it is not identically zero; hence it has only finitely many zeros on the compact interval $[\delta,j_c(e_0)]$, each of finite order.
+
+If $q=0$, then $p\ne 0$ and
+\[
+ \omega_j(e_0,j)=-\frac{4\pi p\,j}{T(e_0,j^2)^2}\,T_L(e_0,j^2),
+\]
+so the zeros of $\omega_j(e_0,j)$ on $(0,j_c(e_0))$ coincide, with the same multiplicities, with the zeros of $T_L(e_0,L)$ on $(0,F_c(e_0))$. By Theorem~\ref{reverse}(a) we have $T_L(e_0,0)<0$, and by the final paragraph of Section~\ref{sec:apsidal} the function $T_L(e_0,\cdot)$ extends continuously to $[0,F_c(e_0)]$. Hence there exists $\delta>0$ such that $T_L(e_0,L)<0$ for all $L\in[0,\delta]$. Because $T_L(e_0,\cdot)$ extends real-analytically to an open interval containing $(0,F_c(e_0)]$ and does not vanish on $(0,\delta]$, the identity theorem implies it is not identically zero; thus it has only finitely many zeros on $[\delta,F_c(e_0)]$, each of finite order.
+\end{proof}
+
+\section{The gravitational response in high spherical degrees}\label{sec:response}
+We now apply the global frequency chart of Theorem~\ref{main} to the linearized gravitational response of the isotropic equilibrium. Near a circular orbit an individual radial Fourier coefficient need not be small; the key mechanism is that a line of fixed frequency spends only a short length near the strictly concave circular boundary. Combining this geometric bound with one integration by parts in radial time controls the trace norm uniformly up to the real axis.
+
+Work in the potential space $\VV=\dot H^1(\R^3)$ equipped with the norm $\|\nabla U\|_2/\sqrt{4\pi}$. Let $S$ restrict a potential to the occupied phase region by evaluation at position, let $D$ generate the equilibrium characteristic flow, set $A_0=-iD$, and put $p_0=-G'(E)$ for $G=a_0(e_0-E)_+^k$ in physical units. On each spherical harmonic degree $l\ge 0$, define the isotropic response operator
+\[
+ M_l(\zeta)=S^*(A_0-\zeta)^{-1}p_0 A_0 S,\qquad \Im\zeta>0 .
+\]
+Equivalently, $M_l(\zeta)$ is defined via the bounded multiplier $a/(a-\zeta)$ for the self-adjoint generator $A_0$ of the volume-preserving equilibrium flow; $S$ is bounded by compact position/velocity support and the Sobolev inequality. Phase space carries Liouville measure $\dd x\dd v$, and the adjoint is taken with respect to the $\VV$ inner product. By rotational invariance, the response is diagonal in $l$ and identical on each axial order $m_0\in\{-l,\dots,l\}$. We write $\|\cdot\|_1$ for the trace norm ($\mathfrak S_1$) on \emph{one} axial order.
+
+\begin{theorem}\label{high}
+There exists a constant $C>0$, depending only on the star (and independent of $l$, $A_*$, $\zeta$, and $\zeta'$), such that for each $l\ge 0$, $M_l$ extends continuously in trace norm from the open upper half-plane to the closed upper half-plane $\Im\zeta\ge 0$, with
+\[
+ \sup_{\Im\zeta\ge 0}\|M_l(\zeta)\|_1 \le C\frac{\log^3(2+l)}{1+l}.
+\]
+Set $\gamma=\frac{1}{4}\min(1/36,k-1)$. For all $|\zeta|,|\zeta'|\le A_*$ in $\Im\zeta\ge 0$,
+\[
+ \|M_l(\zeta)-M_l(\zeta')\|_1
+  \le C(1+A_*)\frac{\log^2(2+l)}{\sqrt{1+l}}\,|\zeta-\zeta'|^\gamma .
+\]
+In particular, $1-M_l(\zeta)$ is uniformly invertible on $\Im\zeta\ge 0$ for all sufficiently large $l$, with a threshold depending only on the star.
+\end{theorem}
+
+\begin{proof}
+Fix a spherical harmonic $Y_{lm_0}$ of unit $L^2(S^2)$ norm, and represent a potential in this sector by $\sqrt{4\pi}\,V(r)Y_{lm_0}$, so the radial norm is
+\[
+ \|V\|_l^2=\int_0^\infty\big(r^2|V'|^2+l(l+1)|V|^2\big)\dd r .
+\]
+Write $\theta\in[0,1]$ for the normalized radial time measured from pericenter, $\chi$ for the true in-plane angle from pericenter, and $\eta=\chi-\theta\Delta$. Define
+\[
+ W_{pq}V=\int_0^1 V(r(\theta))\,e^{iq\eta(\theta)-2\pi i p\theta}\dd\theta,
+ \qquad
+ w_{lq}=\frac{4\pi|Y_{lq}(\pi/2,0)|^2}{2l+1}.
+\]
+Using complex harmonics, the weights $w_{lq}$ are nonnegative and satisfy $\sum_{|q|\le l}w_{lq}=1$. With $\omega=p\Omega_r+q\Omega_\phi$,
+\begin{equation}\label{form}
+ \la V,M_l(\zeta)V\ra_l
+  =8\pi^2\sum_{|q|\le l}w_{lq}\sum_{p\in\mathbb Z}\int_{\mathcal A} p_0 T j\,
+   \frac{\omega}{\omega-\zeta}|W_{pq}V|^2\dd E\dd j .
+\end{equation}
+Indeed, integrating over the orientation of the orbital plane gives $8\pi^2 j\dd r\dd v_r\dd j=8\pi^2 j T\dd E\dd j\dd\theta$. The corrected in-plane angle advances at constant rate $\Delta/T$. Restricting the rotated harmonic to the equatorial plane yields its order-$q$ Fourier coefficient equal to $Y_{lq}(\pi/2,0)$ times the corresponding degree-$l$ Wigner rotation matrix entry; orthogonality of the rotation matrices supplies the mean square $1/(2l+1)$, the factor $4\pi$ reflects the normalization of $\VV$, and the addition theorem gives $\sum_q w_{lq}=1$. Time-Fourier expansion gives \eqref{form}, first for smooth potentials, with $(p,q)=(0,0)$ omitted even at $\zeta=0$ by taking limits.
+
+\paragraph{Two measures on the radius.}
+Put $H=1+l$ and $\tau=(b-a)/b$, and take $\|V\|_l=1$. In logarithmic radius $\xi=\log r$, set $Z(\xi)=\sqrt r\,V(r)$. Integrating the cross term for compactly supported smooth tests and using density gives
+\[
+ \int_\R\big(|Z'|^2+(l+1/2)^2|Z|^2\big)\dd\xi=1,\qquad
+ \|Z\|_\infty\le C H^{-1/2},\qquad \|Z\|_2\le C/H .
+\]
+The normalized time measure $\dd\theta$ is bounded by $C\dd s/\sqrt{(s-a)(b-s)}$ by the uniform positive bounds on $Q$ and $T$. The angle measure $\dd\chi$ is bounded by the same measure multiplied by $C\sqrt{ab}/s$, since $j^2=abQ(0)$; under the inversion $s\mapsto ab/s$, the latter transforms into the former up to orientation and a constant. Moreover $\sqrt{j/r}$ is uniformly bounded since $j\le C\sqrt{ab}$.
+
+For either measure $\mu=\dd\theta$ or $\mu=\dd\chi$,
+\begin{equation}\label{timeangle}
+ \sqrt j\int |V(r)|\dd\mu\le C\min\left(H^{-1/2},\frac{\sqrt{\log(2H)}}{H\sqrt\tau}\right).
+\end{equation}
+The first bound is immediate from $\|Z\|_\infty\le CH^{-1/2}$. For the second, set $u=(s-a)/(b-a)$ (after the inversion $s\mapsto ab/s$ for $\dd\chi$), so $\xi$ is either $\frac{1}{2}\log s$ or $\frac{1}{2}\log(ab/s)$ and $|d\xi/du|\ge\tau/2$. For $H\ge 3$, excise the intervals $u<1/H$ and $1-u<1/H$ at total cost $C/H$ using $\|Z\|_\infty$ and the arcsine measure; on the remaining interval apply Cauchy--Schwarz to $Z(\xi(u))$ against $1/\sqrt{u(1-u)}$ together with $\|Z\|_2\le C/H$. Small $H$ is covered by the first bound.
+
+Integrate $W_{pq}V$ once by parts against $e^{-2\pi ip\theta}$; boundary terms cancel by periodicity. Differentiating $\eta$ produces both measures in \eqref{timeangle} since $\Delta$ is bounded. Differentiating $V(r(\theta))$ costs at most
+\[
+ 2\sqrt j\int_{\sqrt a}^{\sqrt b}|V'(r)|\dd r\le 2\sqrt{j/\sqrt a}\le C .
+\]
+Combining the undifferentiated and differentiated bounds yields the dual-norm estimate
+\begin{equation}\label{mode}
+ j\|W_{pq}\|_{l,*}^2\le \frac{C}{H^2+p^2}\min\left\{H,\frac{\log(2H)}{\tau}\right\},
+\end{equation}
+absorbing the $O(1)$ radial-derivative term since the minimum is bounded below.
+
+\paragraph{Slicing in the frequency plane.}
+Let $\Psi=(\Omega_r,\Omega_\phi)$, $N=\sqrt{p^2+q^2}>0$, and $e=(p,q)/N$. Push the rank-one operator density $p_0 T j\,W_{pq}^* W_{pq}\dd E\dd j$ forward through $\Psi$, and integrate along the lines $e\cdot\Psi=y$ to define $D_{pq}(y)$, extended by zero outside its compact support. By Theorem~\ref{main}, $|\det D\Psi|^{-1}$ is uniformly bounded on $\Psi(\mathcal A)$. The region $\{\tau<d\}$ lies within distance $C d^2$ of the circular boundary graph: $F_c-j^2\le C(b-a)^2$ by Taylor's theorem, and $j_c\ge c_1 b$ by the lower bound on $Q$ (evaluating $P$ at the midpoint), so $j_c-j\le Cb\tau^2$ and $\Psi$ is Lipschitz. Every line in the plane intersects this $Cd^2$-tube inside $\Psi(\mathcal A)$ in length at most $Cd$ for $0<d\le 1$: extend the circular graph slightly past its endpoints keeping strict concavity; for a unit-speed line with small horizontal component the derivative of $v-f_c(u)$ along the line is bounded away from zero, while otherwise its second derivative has fixed sign and magnitude bounded below, and splitting where the first derivative has size $d$ gives length $O(d)$. Large $d$ follows from bounded diameter. Integrating \eqref{mode} over $\tau<1/H$ and then over dyadic shells up to $\tau=1$ gives
+\begin{equation}\label{sup}
+ \|D_{pq}\|_{L^\infty(\mathfrak S_1)}\le C\frac{\log^2(2H)}{H^2+p^2},
+\end{equation}
+since the trace norm of each rank-one form before slicing equals the scalar weight times the squared dual norm.
+
+\paragraph{An explicit H\"older modulus for the line densities.}
+For $X$-valued functions put $[f]_{\alpha,X}=\sup_{x\ne y}\|f(x)-f(y)\|_X/|x-y|^\alpha$. We claim that uniformly in $p,q,l$ with $|q|\le l$ and $N>0$,
+\begin{equation}\label{holder}
+ \beta=\min\{1/36,k-1\},\qquad [D_{pq}]_{\beta,\mathfrak S_1}\le C(1+|q|).
+\end{equation}
+Three issues must be controlled: pericenter velocities involve division by $\sqrt a$, point evaluation is unbounded at $r=0$, and the 2D density does not vanish on the circular arc.
+
+First set $\Lambda=\sqrt j\,W_{pq}$ in the dual of the radial space. On the unit ball $\|V\|_l\le 1$,
+\begin{equation}\label{jquarter}
+ \sqrt j\int_0^1|V(r(\theta))|\dd\theta\le C\sqrt j\,b^{-1/4}\le C j^{1/4},
+\end{equation}
+using $|V(r)|\le C r^{-1/2}$, $s\ge bu$ in $u=(s-a)/(b-a)$, integrability of $u^{-1/4}$ against the arcsine measure, and $j\le Cb$. Extend $\Lambda$ by zero on $j=0$.
+
+Consider two actions in $\mathcal A$ at distance $\lambda\le 1$, first assuming $j_1,j_2\ge h\in(0,1]$. Uniformly over $\mathcal A$,
+\[
+ |a_1-a_2|+|b_1-b_2|\le C\lambda^{1/2}.
+\]
+To see this, note that $c(E)$ is Lipschitz since $B''\ge c_0>0$, and the signed square root of Section~\ref{sec:apsidal},
+\[
+ u_E(s)=(s-c)\left(2\int_0^1(1-v)B''(c+v(s-c))\dd v\right)^{1/2},
+\]
+is uniformly Lipschitz in $E$ with $u_E'=f/u_E$ bounded below by a positive constant (as $f'\ge c_0$). Comparing the values $\pm\sqrt{2(F_c-j^2)}$ using Lipschitz continuity of $F_c(E)$ proves the turn estimate without dividing by $b-a$.
+
+From $j^2=abQ(0)$ we have $\sqrt a\ge c_1 h$ and $j/\sqrt a\le C$. The two planar pericenter initial states $((\sqrt{a_i},0),(0,j_i/\sqrt{a_i}))$ therefore differ by at most $C\lambda^{1/2}h^{-2}$ (the $\sqrt a$-difference is $O(\lambda^{1/2}/h)$ and the ratio difference is $O((\lambda+|\sqrt{a_1}-\sqrt{a_2}|)/h)$). Because the equilibrium force has bounded first derivative and $T,\Delta$ are $C^1$ (hence Lipschitz) on $\mathcal A$, the times $\theta T_i$ are bounded and differ by $O(\lambda)$, so Gronwall's inequality gives for the planar positions $X_i(\theta)$,
+\[
+ |X_1-X_2|\le C\lambda^{1/2}h^{-2},\qquad
+ |e^{iq\eta_1}-e^{iq\eta_2}|\le C|q|\lambda^{1/2}h^{-3},
+\]
+where the phase bound uses the Lipschitz constant $C/h$ for normalizing positions (since $r(\theta)\ge\sqrt{a_i}$ along the entire orbit, $|X_i(\theta)|\ge c_1 h$), integer powers of unit complex numbers, and Lipschitz continuity of $\Delta$; it remains valid at coalescing turns.
+
+For $\|V\|_l=1$, Cauchy--Schwarz gives
+\[
+ |V(r_1)-V(r_2)|\le |r_1^{-1}-r_2^{-1}|^{1/2}\le C\lambda^{1/4}h^{-2}.
+\]
+In the Fourier integral, $e^{-2\pi ip\theta}$ has modulus $1$ and is identical for both actions; since $|\sqrt{j_1}-\sqrt{j_2}|\le\lambda^{1/2}$ and $\int_0^1|V(r(\theta))|\dd\theta\le C a_1^{-1/4}\le C h^{-1/2}$, the difference in $\sqrt j$ costs at most $C\lambda^{1/2}h^{-1/2}$. Pairing the phase difference with \eqref{jquarter} gives
+\[
+ \|\Lambda_1-\Lambda_2\|_{l,*}\le C\left(\lambda^{1/2}h^{-1/2}+\lambda^{1/4}h^{-2}+|q|\lambda^{1/2}h^{-3}\right).
+\]
+Choosing $h=\lambda^{1/9}$ yields exponents $4/9$, $1/36$, and $1/6$. If $\min(j_1,j_2)<h$, then $\max(j_1,j_2)\le 2h$ (for $\lambda\le h$, which holds since $\lambda\le 1$) and \eqref{jquarter} gives $C h^{1/4}=C\lambda^{1/36}$ directly. Thus $[\Lambda]_{1/36,l,*}\le C(1+|q|)$.
+
+Write $\mathcal D=(p_0 T/|\det D\Psi|)\,\Lambda^*\Lambda$ for the pushforward operator density on $\Psi(\mathcal A)$. The trace norm of a difference of rank-one operators is bounded by the difference of the functionals times the sum of their norms. The scalar factor is $\beta$-H\"older because $p_0$ is $\min(1,k-1)$-H\"older and Theorem~\ref{main} controls the Jacobian and inverse. Hence $[\mathcal D]_{\beta,\mathfrak S_1}\le C(1+|q|)$ on $\Psi(\mathcal A)$. Moreover, $\mathcal D$ vanishes on both the radial edge (by \eqref{jquarter}) and the vacuum edge (since $p_0(e_0)=0$).
+
+Extend $\mathcal D$ by zero outside $\Psi(\mathcal A)$ and compare two parallel lines at distance $\lambda\le 1$ by perpendicular translation. Where both points lie in $\Psi(\mathcal A)$, integrate the $\beta$-H\"older bound over a bounded length. Where exactly one lies inside, the joining segment intersects $\partial\Psi(\mathcal A)$: crossings of the radial or vacuum arcs cost $C(1+|q|)\lambda^\beta$ pointwise by vanishing, while the remaining segments have an endpoint within distance $\lambda$ of the circular arc and therefore occupy total length at most $C\sqrt\lambda$ on either line by the curvature estimate used for \eqref{sup}, where the uniform bound on $\mathcal D$ suffices. This proves \eqref{holder}, including for lines parallel to the radial edge, with no vanishing required on the circular arc.
+
+\paragraph{Summing the Cauchy integrals.}
+For $|\zeta|\le C_0 N$, rewrite $\omega/(\omega-\zeta)=1+(\zeta/N)/(y-\zeta/N)$ in the slice variable $y=e\cdot\Psi$. The static term is bounded in trace norm by a constant multiple of \eqref{sup}. The Cauchy integral costs an extra factor $C\log(2+H+|p|)$: on a symmetric interval of radius $d=(2+H+|p|)^{-A_3}$ centered at $\Re(\zeta/N)$, subtract the central value (whose explicit integral is bounded by $\pi$ times its norm), bound the subtracted remainder by $C[D_{pq}]_{\beta,\mathfrak S_1}d^\beta\le C/(H^2+p^2)$ for $A_3=4/\beta$, and integrate the absolute kernel outside radius $d$ using \eqref{sup}. Dominated convergence in centered coordinates gives continuous boundary values on $\Im\zeta=0$. For $|\zeta|>C_0 N$ with $C_0>2\sup|\Psi|$, the multiplier $|\omega/(\omega-\zeta)|$ is uniformly bounded and the static estimate suffices. Summing via
+\[
+ \sum_{p\in\mathbb Z}\frac{\log(2+H+|p|)}{H^2+p^2}\le C\frac{\log(2H)}{H}
+\]
+(by dyadic subdivision) together with $\sum_q w_{lq}=1$ yields the uniform trace-norm bound, continuous extension from smooth potentials by density, and uniform invertibility of $1-M_l$ for sufficiently large $l$ by Neumann series.
+
+\paragraph{H\"older modulus on the closed upper half-plane.}
+For a trace-class valued function $D$ supported in a fixed finite interval, set $\mathcal T D(z)=\int_\R D(y)/(y-z)\dd y$ for $\Im z>0$. For every $0<\alpha<1$, with the inhomogeneous H\"older norm on the right,
+\begin{equation}\label{cauchy}
+ \|\mathcal T D\|_\infty+[\mathcal T D]_{\alpha/2,\mathfrak S_1}
+  \le C_\alpha\|D\|_{C^\alpha(\R,\mathfrak S_1)}.
+\end{equation}
+Indeed, subtracting the central value on radius $1$ bounds $\|\mathcal T D\|_\infty$. For a horizontal increment $a\le 1/2$, translating the numerator aligns the kernels; the differenced numerator has supremum at most $[D]_\alpha a^\alpha$ and seminorm at most $2[D]_\alpha$, so subtracting its central value on radius $a$ and bounding the exterior absolutely gives $C_\alpha\|D\|_{C^\alpha}a^\alpha(1+|\log a|)$. For a vertical increment from $x+i\eta$ to $x+i(\eta+a)$ ($\eta>0$), the integral of the differenced kernel over $\R$ vanishes; subtracting $D(x)$ throughout and putting $u=y-x$ gives the absolute bound
+\[
+ C[D]_\alpha\int_\R |u|^\alpha\frac{a}{|u|(|u|+a)}\dd u\le C_\alpha[D]_\alpha a^\alpha .
+\]
+These estimates extend \eqref{cauchy} to $\Im z\ge 0$ by completion for Bochner integrals in $\mathfrak S_1$, with large increments handled by the supremum bound.
+
+Taking the geometric mean of twice \eqref{sup} and the difference bound \eqref{holder}, and adding the supremum term, yields
+\[
+ \|D_{pq}\|_{C^{\beta/2}}\le C\frac{\sqrt H\,\log(2H)}{\sqrt{H^2+p^2}}.
+\]
+Apply \eqref{cauchy} with $\alpha=\beta/2$ and $\gamma=\beta/4$. On the half-disk $|\zeta|,|\zeta'|\le A_*$, the static integral cancels in a difference, and $(\zeta/N)\mathcal T D_{pq}(\zeta/N)$ has $\gamma$-seminorm bounded by $C(1+A_*)\|D_{pq}\|_{C^{\beta/2}}/N$ (using the product rule and $N\ge 1$ for increments of length at most $1$, and the supremum bound for longer increments). Uniformly in $q$,
+\[
+ \sum_{p:\,N>0}\frac{1}{N\sqrt{H^2+p^2}}\le C\frac{\log(2H)}{H},
+\]
+bounding $p=0$ by $|q|\ge 1$ when present and summing $1/(H|p|)$ for $1\le |p|\le H$ and $1/p^2$ for $|p|>H$. Since $\sum_q w_{lq}=1$, this establishes the H\"older modulus and completes the proof of Theorem~\ref{high}.
+\end{proof}
+
+\begin{remark}[Scope]
+Theorem~\ref{high} controls the linearized gravitational response uniformly in all sufficiently large spherical harmonic degrees $l$ for a fixed isotropic polytrope $1<k<7/2$. It does not classify embedded or discrete spectrum in lower degrees, does not furnish an effective cutoff degree $l_0$, and asserts no uniformity of constants as $k\uparrow 7/2$ nor any nonlinear initial-value relaxation theorem.
+\end{remark}
+
+\section*{Acknowledgments}
+This manuscript was developed with AI assistance for mathematical exploration, proof drafting, symbolic verification, and exposition. All proofs are purely analytic and do not rely on numerical computations.
+
+\section*{Data and code availability}
+A machine-checked Lean~4 / Mathlib companion (\texttt{StellarTwistBarriers.lean}) verifies selected algebraic identities (the Lemma~\ref{barrier} barrier identities, the reduction \eqref{lowerq}--\eqref{finalpoly}, the circular-curvature lower bound of Section~\ref{sec:global}, and the $\Phi$-barrier identity of Section~\ref{sec:reverse}) together with the downstream polynomial, rational, and exponential inequalities, the integrating-factor positivity principle, and the H\"older exponent ledger (zero \texttt{sorry}s, standard axioms only). Independent symbolic verification and diagnostic scripts are available upon request. None of the proofs depend on these computational artifacts.
+
+\begin{thebibliography}{9}
+\bibitem{HRS} M.~Had\v zi\'c, G.~Rein, and C.~Straub,
+\emph{On the existence of linearly oscillating galaxies},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{243} (2022), 611--696.
+(Equation numbering refers to \href{https://arxiv.org/abs/2102.11672}{arXiv:2102.11672v2}.)
+
+\bibitem{RS} P.~Rioseco and O.~Sarbach,
+\emph{Phase space mixing in an external gravitational central potential},
+Class.\ Quantum Grav.\ \textbf{37} (2020), 195027
+(\href{https://arxiv.org/abs/2005.05988}{arXiv:2005.05988}).
+
+\bibitem{Straub} C.~Straub,
+\emph{Numerical experiments on stationary, oscillating, and damped spherical galaxy models},
+Physica D \textbf{470} (2024), 134351.
+\end{thebibliography}
+
+\end{document}

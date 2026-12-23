@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 companion, please cite it as below."
+title: "Twist of the stellar frequency map for isotropic Lane-Emden equilibria"
+authors:
+  - family-names: "Flanagan"
+    given-names: "Max"
+date-released: "2026-12-17"
+keywords:
+  - gravitational Vlasov-Poisson
+  - isotropic polytropes
+  - Lane-Emden equilibria
+  - orbital frequencies
+  - twist condition

@@ -1,0 +1,136 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.88in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{ink}{HTML}{15566B}
+\definecolor{slate}{HTML}{334155}
+\definecolor{softbg}{HTML}{F4F8FA}
+\definecolor{warnbg}{HTML}{FDF6EC}
+\definecolor{warnborder}{HTML}{B45309}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Referee Guide}}
+\fancyhead[R]{\small\color{slate}Twist of the stellar frequency map (16 pp.)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\dd}{\,d}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries\color{ink}Referee Roadmap: \emph{Twist of the stellar frequency map for isotropic Lane--Emden equilibria}}\\[4pt]
+{\small Companion reading guide to \texttt{stellar\_twist\_manuscript.pdf} (16 pages, purely analytic; zero computer-assisted bounds)}
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{ink!40}{softbg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Executive summary.} For a fixed compact isotropic polytrope $f=a_0(e_0-E)_+^k$ ($1<k<7/2$, $n=k+3/2\in(5/2,5)$) without a central point mass, the manuscript establishes four self-contained analytic results:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+ \item \textbf{Theorem 1 (Global twist chart, pp.~2--8):} $T_E>0$, $\Delta_j>0$, and $\det D(\Omega_r,\Omega_\phi)<0$ uniformly on the closed occupied domain $\mathcal A$; $\Psi=(\Omega_r,\Omega_\phi)$ is a global $C^{1,\sigma}$ diffeomorphism ($\sigma=\min(1,n-2)$), and its circular boundary is a strictly concave graph $\Omega_\phi=f_c(\Omega_r)$ ($f_c'>0$, $f_c''<0$).
+ \item \textbf{Theorem 2 (Behavior of $T_L$, pp.~2, 8--10):} At fixed energy, $T_L(E,0)<0$ along the entire radial edge (including the vacuum corner and the center) for every $1<k<7/2$, whereas $T_L>0$ near the outermost circular orbit for every $5/2\le k<7/2$, so $T_L$ changes sign inside $\mathcal A$.
+ \item \textbf{Theorem 5 (Channel extrema, pp.~10--11):} Every frequency combination $\omega=p\Omega_r+q\Omega_\phi\not\equiv 0$ has no interior critical point, at most one (necessarily nondegenerate and globally extremal) stationary point on the circular edge, and only finitely many finite-order stationary points on the open vacuum edge.
+ \item \textbf{Theorem 6 (High-degree gravitational response, pp.~11--14):} On each axial order of spherical harmonic degree $l$, the linearized response $M_l(\zeta)$ extends continuously in trace norm to $\Im\zeta\ge 0$ with $\sup_{\Im\zeta\ge 0}\|M_l(\zeta)\|_1\le C\log^3(2+l)/(1+l)$ and an explicit H\"older modulus of exponent $\gamma=\frac{1}{4}\min(1/36,k-1)$, yielding uniform invertibility of $1-M_l$ for all sufficiently large $l$.
+\end{itemize}}}
+
+\section*{1. Logical Dependency Map}
+
+Sections~6--7 and Section~8 are \textbf{completely independent} downstream of Theorem~1: a referee interested primarily in the global orbital geometry and the high-degree response can read Sections~2--5 and Section~8 without reading Sections~6--7.
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=ink!70,rounded corners=3pt,fill=softbg,align=center,inner sep=5pt,minimum width=3.1cm},
+  thm/.style={draw=ink,thick,rounded corners=3pt,fill=white,align=center,inner sep=5pt,minimum width=3.2cm},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=ink!80}
+]
+\node[box] (L3) {\textbf{Section 2 · Lemma 3}\\Lane--Emden ODE barriers\\$t>\frac53(3-m),\;mt<5,$\\$tm(m+6-w)+3(3-m)>0$};
+
+\node[box,below left=0.65cm and -0.4cm of L3] (S3) {\textbf{Section 3 · $T_E>0$}\\Divided-diff.\ $(sQ)''<0$\\Distributional IBP (3.4)};
+\node[box,below right=0.65cm and -0.4cm of L3] (S4) {\textbf{Section 4 · Lemma 4}\\Comparison $V_\kappa$, $\mathcal P>0$\\Abel map (4.9) $\Rightarrow \Delta_j>0$\\$C^1(E,L)$ boundary reg.};
+
+\node[thm,below=2.35cm of L3] (T1) {\textbf{Section 5 · Theorem 1}\\Global $C^{1,\sigma}$ diffeomorphism $\Psi$\\$\det D\Psi<0$, strictly concave $f_c''<0$};
+
+\node[thm,below left=0.85cm and 0.6cm of T1] (T2) {\textbf{Section 6 · Theorem 2}\\(b) Circular reversal ($k\ge 5/2$)\\(a) Radial-edge $T_L(E,0)<0$\\via barrier $\Phi>0$ \& (6.2)};
+
+\node[thm,below=0.75cm of T2] (T5) {\textbf{Section 7 · Theorem 5}\\Channel extrema classification\\\& vacuum-edge finiteness};
+
+\node[thm,below right=0.85cm and 0.6cm of T1] (T6) {\textbf{Section 8 · Theorem 6}\\High-degree trace norm\\$O(\log^3(2+l)/(1+l))$ \&\\closed-half-plane H\"older (8.7)};
+
+\draw[arr] (L3) -- (S3);
+\draw[arr] (L3) -- (S4);
+\draw[arr] (S3) -- (T1);
+\draw[arr] (S4) -- (T1);
+\draw[arr] (L3.west) .. controls +(-2.4,-0.8) and +(-1.6,1.2) .. (T2.west);
+\draw[arr] (T1) -- (T2);
+\draw[arr] (T2) -- (T5);
+\draw[arr] (T1) -- (T5);
+\draw[arr] (T1) -- (T6);
+\end{tikzpicture}
+\end{center}
+
+\section*{2. Top 5 Technical Attack Points for Referees}
+
+To save verification time, the table below highlights the five places where a delicate sign, boundary limit, or regularity step carries the proof.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=5pt]
+ \item \textbf{Moving turning points in $T_E>0$ (Section~3, eqs.~(3.2)--(3.4), p.~4).}
+ Both squared turns $a,b$ move when $E$ varies. The proof writes $P=D_0 Q$ with $Q(s)=B[a,b,s]$, deduces $(sQ)''<0$ from $(sB)^{(4)}<0$ via the simplex integral for divided differences, and obtains (3.4) by analytically continuing $P_+^\lambda=Q^\lambda (D_0)_+^\lambda$ past $\lambda=-1$ and integrating by parts twice against $((D_0)_+^{1/2})''=-\frac{1}{4}(b-a)^2(D_0)_+^{-3/2}$.
+ \emph{What to check:} the validity of the local coordinate $P$ near simple zeros, the continuation of the factorization to $\lambda=-3/2$, and uniformity of the positive weight $\int_a^b 4(b-a)^{-2}\sqrt{D_0}\dd s=\pi/2$ as $a\to b$.
+
+ \item \textbf{Crossing polynomial $\mathcal P>0$ and quartic contact in $\Delta_j>0$ (Section~4, Lemma~4 \& eqs.~(4.2)--(4.9), pp.~5--7).}
+ Rather than proving $Y''<0$ everywhere (which is false in general), Lemma~4 shows $\kappa_c G-N$ has only strict downward crossings via $(N/G)'=(D/G^2)\mathcal P$, using $\mathcal P>0$ only on the region $v_0\le 0$ forced by $0<\kappa_c<1$ and $v_1>0$. Note that this argument \emph{never} assumes $T_L<0$.
+ \emph{What to check:} the algebraic expansion (4.6), the substitution $zt\le 2x=q-m+1$ leading to $L(q_0)$ in (4.8), the quartic zero of $V_{\kappa_c}-F_c$ at $s=c$ giving $Y''(0)<0$, and the fractional-linear substitution (4.9) absorbing $\sqrt\zeta/v$.
+
+ \item \textbf{Radial-edge curvature barrier and vacuum-corner differentiation (Section~6, part~(a), eqs.~(6.1)--(6.2), pp.~9--10).}
+ For $\phi(x)=\sqrt x/r(x)$, $\Phi=\vartheta+\frac{1}{4}\vartheta^2-m>0$ uses Lemma~3's barrier $t>\frac{5}{3}(3-m)$ directly (note that $n<5$ is essential: for $n=6$, both barriers fail and $T_L(E,0)$ changes sign near the edge).
+ \emph{What to check:} the algebraic identity $\dot\Phi+c(r)\Phi>\frac{1}{12}\vartheta(2-\vartheta)^2(\vartheta+3)$ with $c(r)\to 2$, the integrating factor vanishing at $r=0$, the $j\downarrow 0$ finite-part expansion (6.1) (integrating $T_L=-\partial_e H$ in $e$ before taking $j\downarrow 0$ avoids differentiating an asymptotic remainder), and the Fubini interchange yielding (6.2) all the way to $e=1$ ($E=e_0$).
+
+ \item \textbf{Unified vacuum-edge finiteness (Section~7, Theorem~5, pp.~10--11).}
+ Because Theorem~2(a) supplies $T_L(e_0,0)<0$ across the full range $1<k<7/2$ and Section~4 supplies continuity of $T_L(e_0,\cdot)$ down to $L=0$, the $q=0$ case reduces directly to real-analyticity of $T(e_0,L)$ on $(0,F_c(e_0)]$ without splitting integer vs.\ noninteger $n$.
+ \emph{What to check:} real-analyticity of $T(e_0,L)$ through the circular endpoint $L=F_c(e_0)$ (since $c(e_0)\in(0,R^2)$ stays strictly inside the analytic interior of the star) and continuity of $T_L(e_0,\cdot)$ at the vacuum corner $(e_0,0)$ from Section~4's $B\in C^4$ regularity.
+
+ \item \textbf{Explicit closed-half-plane H\"older modulus and circular-arc jump (Section~8, Theorem~6, eqs.~(8.2)--(8.7), pp.~12--14).}
+ The 2D pushforward density $\mathcal D$ vanishes on the radial and vacuum edges, but \emph{jumps} across the circular arc.
+ \emph{What to check:} (i) the radial-cutoff balancing $h=\lambda^{1/9}$ giving $[\Lambda]_{1/36,l,*}\le C(1+|q|)$ without dividing by $b-a$; (ii) why the circular-arc jump is controlled by the $O(\sqrt\lambda)$ line-intersection length from strict concavity $f_c''<0$ (no vanishing on the circular arc is needed); (iii) interpolation between (8.4) and (8.5) yielding $\|D_{pq}\|_{C^{\beta/2}}\le C\sqrt H\log(2H)(H^2+p^2)^{-1/2}$; and (iv) the trace-class Bochner Cauchy bound (8.7) and $p$-sum $\sum_p N^{-1}(H^2+p^2)^{-1/2}\le C\log(2H)/H$. The exponent $\gamma=\frac{1}{4}\min(1/36,k-1)$ is explicit and non-optimal by design.
+\end{enumerate}
+
+\section*{3. Explicit Scope and Non-Claims}
+
+\noindent\fcolorbox{warnborder!65}{warnbg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{What this paper does \emph{not} claim:}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+ \item \textbf{No uniformity as $k\uparrow 7/2$ ($n\uparrow 5$):} Every positive margin in Theorems~1, 2, 5, and~6 depends on the fixed star; margins collapse near the vacuum edge as $k\uparrow 7/2$ (e.g.\ $\min\Delta_j\to 0$ and $1-\kappa_c\to 0$).
+ \item \textbf{No low-degree spectral exclusion or effective cutoff $l_0$:} Theorem~6 proves uniform invertibility of $1-M_l(\zeta)$ for all sufficiently large $l$, leaving the finitely many lower degrees $l<l_0$ open.
+ \item \textbf{No exact reversal threshold $k_*$:} Theorem~2(b) proves $T_L$ reverses sign for all $5/2\le k<7/2$; numerically the first reversal occurs near $k_*\approx 2.343$, which is not proved here.
+ \item \textbf{No nonlinear initial-value relaxation theorem:} All results concern the equilibrium orbital geometry and the linearized high-degree response.
+\end{itemize}}}
+
+\section*{4. Optional Companion Verification (Lean 4 + Diagnostics)}
+
+All proofs in the manuscript are purely analytic and use no computer-assisted bounds. To minimize tedious algebra checking during refereeing, we provide two independent optional companions:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+ \item \textbf{Lean~4.32.1 + Mathlib formal companion (\texttt{lean/StellarTwistBarriers.lean}):} 21 kernel-checked theorems (zero \texttt{sorry}s, zero custom axioms—verified via \texttt{\#print axioms} to use only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) formalizing the integrating-factor positivity principle, the Lemma~3 barrier identities and exponential/peak bounds, the crossing-polynomial reduction (4.7)--(4.8) of Lemma~4, the circular-curvature lower bound and slope inequalities of Section~5, the outer-circle reversal polynomial and radial-edge $\Phi$-barrier identity of Section~6, and the arithmetic sanity checks for the central limit and H\"older exponent ledger. (The remaining differential/symbolic derivations are checked by independent computer-algebra scripts.)
+ \item \textbf{Optional symbolic/numerical sanity checks:} independent Python symbolic algebra and numerical cross-checks across $k\in(1,7/2)$ with failing negative controls are available upon request. They play no logical role in any proof.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{2.7cm}p{6.4cm}p{5.9cm}@{}}
+\toprule
+\textbf{Manuscript target} & \textbf{What can be spot-checked numerically} & \textbf{Natural failing control} \\
+\midrule
+Lemma~3 & ODE barriers (2.2)--(2.3) on $0<r<R$ & Fails for $n=6$ ($k>7/2$) \\
+Section~3 (3.4) & Direct quadrature of $T_E>0$ vs.\ finite diff. & Dropping the $+\frac{15}{4}sQ^{-7/2}(Q')^2$ square \\
+Section~4 (4.6)--(4.9) & Symbolic check of $\mathcal P$, $L(q_0)$, Abel map (4.9) & Replacing fractional-linear map by affine map \\
+Section~6, Thm~2 & $T_L(E,0)=-\alpha'(e)<0$ vs.\ outer circle ($k\ge 5/2$) & Harmonic/isochrone gives $T_L\equiv 0$; $n=6$ flips at edge \\
+Section~8, Thm~6 & Exact dual norms (8.3) and H\"older power ledger & Dropping $\min$ factor in (8.3) grows with $l$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
